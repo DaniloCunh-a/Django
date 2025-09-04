@@ -1,0 +1,5 @@
+# Este arquivo garante que o app do Celery seja carregado quando o Django iniciar.
+from .celery import app as celery_app
+
+__all__ = ('celery_app',)
+
