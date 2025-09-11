@@ -23,20 +23,7 @@
         <form method="POST">
             {% csrf_token %}
             
-            <div class="mb-3">
-                <label for="nome_equipamento" class="form-label">Nome do Equipamento</label>
-                <input type="text" class="form-control" id="nome_equipamento" name="nome_equipamento" value="{% if form_data %}{{ form_data.nome_equipamento }}{% elif equipamento %}{{ equipamento.nome_equipamento }}{% endif %}" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="numero_serie" class="form-label">Número de Série</label>
-                <input type="text" class="form-control" id="numero_serie" name="numero_serie" value="{% if form_data %}{{ form_data.numero_serie }}{% elif equipamento %}{{ equipamento.numero_serie }}{% endif %}" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="data_validade" class="form-label">Data de Validade</label>
-                <input type="date" class="form-control" id="data_validade" name="data_validade" value="{% if form_data %}{{ form_data.data_validade }}{% elif equipamento %}{{ equipamento.data_validade|date:'Y-m-d' }}{% endif %}" required>
-            </div>
+            {{ form.as_p }}
 
             <div class="d-grid gap-2">
                 <button type="submit" class="btn btn-primary">Salvar</button>

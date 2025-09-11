@@ -42,8 +42,7 @@ class Equipamento(models.Model):
             self.status_validade = 'Expirado'
         else:
             self.status_validade = 'Válido'
-        self.save(update_fields=['status_validade'])
-
+        # self.save(update_fields=['status_validade']) # Removido para evitar efeitos colaterais. A chamada deve ser responsável por salvar.
 class EquipamentoFuncionario(models.Model):
     funcionario = models.ForeignKey('Funcionario', on_delete=models.CASCADE)
     equipamento = models.ForeignKey('Equipamento', on_delete=models.CASCADE)

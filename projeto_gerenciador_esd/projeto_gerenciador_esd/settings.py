@@ -26,11 +26,11 @@ SECRET_KEY = 'django-insecure-*6u+n91s+(v3dp2ouxblwk(&u!*(b2mity6)2%q&ygnzu02=vr
 DEBUG = True
 
 #ALLOWED_HOSTS = []
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '89e1560d5463.ngrok-free.app']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '5603037064ef.ngrok-free.app']
 
 # Para uso do ngrok 
 
-CSRF_TRUSTED_ORIGINS = ['https://89e1560d5463.ngrok-free.app']
+CSRF_TRUSTED_ORIGINS = ['https://5603037064ef.ngrok-free.app']
 
 # Application definition
 
@@ -125,6 +125,13 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# --- CONFIGURAÇÕES PERSONALIZADAS ---
+
+# URL para a qual as notificações de webhook serão enviadas.
+# Substitua pela sua URL real de produção ou use um serviço como webhook.site para testes.
+WEBHOOK_URL = "https://webhook.site/f029887e-8b4c-4aa3-a796-5ee8aa511d69"
+
 
 # --- Configurações do Celery ---
 CELERY_BROKER_URL = 'redis://localhost:6379/0'  # URL do seu message broker (Redis)

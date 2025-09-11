@@ -1,8 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Funcionario, Equipamento
-from datetime import datetime
 from .tasks import enviar_notificacao_webhook
 from django.contrib import messages
+from .forms import EquipamentoForm
+
 
 def home(request):
     return render(request, 'funcionarios/home.html')
@@ -38,63 +39,46 @@ def deletar_funcionario(request, funcionario_id):
 
 def listar_equipamentos(request):
     equipamentos = Equipamento.objects.all()
-    # Atualiza o status de todos os equipamentos ao listar para garantir que a validade esteja correta
+    # ATENÇÃO: Chamar update_status() aqui é uma má prática.
+    # Uma requisição GET não deve alterar dados no banco.
+    # Isso causa N+1 escritas no banco a cada listagem.
+    # A atualização de status deve ser feita por uma tarefa agendada (Celery Beat/Cron).
     for eq in equipamentos:
         eq.update_status()
     return render(request, 'equipamentos/listar_equipamentos.html', {'equipamentos': equipamentos})
 
 def criar_equipamento(request):
     if request.method == 'POST':
-        numero_serie = request.POST.get('numero_serie')
-        # Validação: Verifica se o número de série já existe
-        if Equipamento.objects.filter(numero_serie=numero_serie).exists():
-            messages.error(request, 'Erro: Este número de série já está cadastrado.')
-            # Retorna para o formulário, mantendo os dados que o usuário digitou
-            return render(request, 'equipamentos/form_equipamento.html', {'form_data': request.POST})
-        
-        data_validade_str = request.POST.get('data_validade')
-        # Converte a string da data (formato YYYY-MM-DD) para um objeto date
-        data_validade_obj = datetime.strptime(data_validade_str, '%Y-%m-%d').date()
-
-        equipamento = Equipamento(
-            nome_equipamento=request.POST.get('nome_equipamento'),
-            numero_serie=numero_serie,
-            data_validade=data_validade_obj
-        )
-        equipamento.save()
-        equipamento.update_status() # Define o status inicial (Válido ou Expirado)
-        # Dispara a tarefa do webhook em segundo plano
-        enviar_notificacao_webhook.delay(equipamento.id)
-        return redirect('listar_equipamentos')
-    
-    return render(request, 'equipamentos/form_equipamento.html')
+        form = EquipamentoForm(request.POST)
+        if form.is_valid():
+            equipamento = form.save()
+            equipamento.update_status() # Define o status inicial
+            enviar_notificacao_webhook.delay(equipamento.id)
+            messages.success(request, 'Equipamento cadastrado com sucesso!')
+            return redirect('listar_equipamentos')
+        else:
+            # Se o formulário for inválido, ele será re-renderizado com os erros.
+            messages.error(request, 'Corrija os erros abaixo.')
+    else:
+        form = EquipamentoForm()
+    return render(request, 'equipamentos/form_equipamento.html', {'form': form})   
 
 def editar_equipamento(request, equipamento_id):
     equipamento = get_object_or_404(Equipamento, id=equipamento_id)
     
     if request.method == 'POST':
-        numero_serie = request.POST.get('numero_serie')
-         # Validação: Verifica se outro equipamento já usa este número de série
-        if Equipamento.objects.filter(numero_serie=numero_serie).exclude(pk=equipamento_id).exists():
-            messages.error(request, 'Erro: Este número de série já pertence a outro equipamento.')
-            # Retorna para o formulário de edição com os dados originais do equipamento e a mensagem de erro
-            return render(request, 'equipamentos/form_equipamento.html', {'equipamento': equipamento})
-
-        data_validade_str = request.POST.get('data_validade')
-        # Converte a string da data (formato YYYY-MM-DD) para um objeto date
-        data_validade_obj = datetime.strptime(data_validade_str, '%Y-%m-%d').date()
-
-        equipamento.nome_equipamento = request.POST.get('nome_equipamento')
-        equipamento.numero_serie = numero_serie
-        equipamento.data_validade = data_validade_obj
-        equipamento.save()
-        equipamento.update_status() # Re-avalia o status após a edição
-        # Dispara a tarefa do webhook em segundo plano
-        enviar_notificacao_webhook.delay(equipamento.id)
-        return redirect('listar_equipamentos')
-
-    return render(request, 'equipamentos/form_equipamento.html', {'equipamento': equipamento})
-
+        form = EquipamentoForm(request.POST, instance=equipamento)
+        if form.is_valid():
+            equipamento = form.save()
+            equipamento.update_status() # Reavalia o status
+            enviar_notificacao_webhook.delay(equipamento.id)
+            messages.success(request, 'Equipamento atualizado com sucesso!')
+            return redirect('listar_equipamentos')
+        else:
+            messages.error(request, 'Corrija os erros abaixo.')
+    else:
+        form = EquipamentoForm(instance=equipamento)
+    return render(request, 'equipamentos/form_equipamento.html', {'form': form, 'equipamento': equipamento})
 def deletar_equipamento(request, equipamento_id):
     equipamento = get_object_or_404(Equipamento, id=equipamento_id)
     equipamento.delete()
