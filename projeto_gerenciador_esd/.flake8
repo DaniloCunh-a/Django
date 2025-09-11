@@ -1,0 +1,14 @@
+[flake8]
+# Ignora pastas que não precisam ser verificadas
+exclude =
+    .git,
+    __pycache__,
+    venv,
+    migrations
+
+# Define o comprimento máximo da linha, para ser consistente com o Pylint
+max-line-length = 120
+
+# Ignora erros específicos:
+# W503: quebra de linha antes de operador binário (conflita com o formatador Black)
+ignore = W503

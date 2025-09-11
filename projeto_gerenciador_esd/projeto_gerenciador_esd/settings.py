@@ -28,7 +28,7 @@ DEBUG = True
 #ALLOWED_HOSTS = []
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '5603037064ef.ngrok-free.app']
 
-# Para uso do ngrok 
+# Para uso do ngrok
 
 CSRF_TRUSTED_ORIGINS = ['https://5603037064ef.ngrok-free.app']
 
@@ -120,6 +120,12 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+
+# Adiciona o caminho para a pasta estática na raiz do projeto.
+# O Django usará este diretório para encontrar arquivos estáticos.
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

@@ -1,0 +1,561 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="pt-BR" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bem-vindo à documentação do Gerenciador ESD! &mdash; Documentação Gerenciador ESD </title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=8946c2f5"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/translations.js?v=daa5921a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Índice" href="genindex.html" />
+    <link rel="search" title="Buscar" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="#" class="icon icon-home">
+            Gerenciador ESD
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Pesquisar documentos" aria-label="Pesquisar documentos" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegação">
+              <!-- Local TOC -->
+              <div class="local-toc"><ul>
+<li><a class="reference internal" href="#">Bem-vindo à documentação do Gerenciador ESD!</a></li>
+<li><a class="reference internal" href="#modulos-da-aplicacao">Módulos da Aplicação</a><ul>
+<li><a class="reference internal" href="#app_esd.views.criar_equipamento"><code class="docutils literal notranslate"><span class="pre">criar_equipamento()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.views.criar_funcionario"><code class="docutils literal notranslate"><span class="pre">criar_funcionario()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.views.deletar_equipamento"><code class="docutils literal notranslate"><span class="pre">deletar_equipamento()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.views.deletar_funcionario"><code class="docutils literal notranslate"><span class="pre">deletar_funcionario()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.views.editar_equipamento"><code class="docutils literal notranslate"><span class="pre">editar_equipamento()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.views.home"><code class="docutils literal notranslate"><span class="pre">home()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.views.listar_equipamentos"><code class="docutils literal notranslate"><span class="pre">listar_equipamentos()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.views.listar_funcionarios"><code class="docutils literal notranslate"><span class="pre">listar_funcionarios()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento"><code class="docutils literal notranslate"><span class="pre">Equipamento</span></code></a><ul>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.DoesNotExist"><code class="docutils literal notranslate"><span class="pre">Equipamento.DoesNotExist</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.MultipleObjectsReturned"><code class="docutils literal notranslate"><span class="pre">Equipamento.MultipleObjectsReturned</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.STATUS_CHOICES"><code class="docutils literal notranslate"><span class="pre">Equipamento.STATUS_CHOICES</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.data_registro"><code class="docutils literal notranslate"><span class="pre">Equipamento.data_registro</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.data_validade"><code class="docutils literal notranslate"><span class="pre">Equipamento.data_validade</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.equipamentofuncionario_set"><code class="docutils literal notranslate"><span class="pre">Equipamento.equipamentofuncionario_set</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.funcionarios"><code class="docutils literal notranslate"><span class="pre">Equipamento.funcionarios</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.get_next_by_data_registro"><code class="docutils literal notranslate"><span class="pre">Equipamento.get_next_by_data_registro()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.get_next_by_data_validade"><code class="docutils literal notranslate"><span class="pre">Equipamento.get_next_by_data_validade()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.get_previous_by_data_registro"><code class="docutils literal notranslate"><span class="pre">Equipamento.get_previous_by_data_registro()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.get_previous_by_data_validade"><code class="docutils literal notranslate"><span class="pre">Equipamento.get_previous_by_data_validade()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.get_status_validade_display"><code class="docutils literal notranslate"><span class="pre">Equipamento.get_status_validade_display()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.id"><code class="docutils literal notranslate"><span class="pre">Equipamento.id</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.nome_equipamento"><code class="docutils literal notranslate"><span class="pre">Equipamento.nome_equipamento</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.numero_serie"><code class="docutils literal notranslate"><span class="pre">Equipamento.numero_serie</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.objects"><code class="docutils literal notranslate"><span class="pre">Equipamento.objects</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.status_validade"><code class="docutils literal notranslate"><span class="pre">Equipamento.status_validade</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Equipamento.update_status"><code class="docutils literal notranslate"><span class="pre">Equipamento.update_status()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario</span></code></a><ul>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.DoesNotExist"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.DoesNotExist</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.MultipleObjectsReturned"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.MultipleObjectsReturned</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.data_associacao"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.data_associacao</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.equipamento"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.equipamento</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.equipamento_id"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.equipamento_id</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.funcionario"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.funcionario</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.funcionario_id"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.funcionario_id</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.get_next_by_data_associacao"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.get_next_by_data_associacao()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.get_previous_by_data_associacao"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.get_previous_by_data_associacao()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.id"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.id</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.EquipamentoFuncionario.objects"><code class="docutils literal notranslate"><span class="pre">EquipamentoFuncionario.objects</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario"><code class="docutils literal notranslate"><span class="pre">Funcionario</span></code></a><ul>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.DoesNotExist"><code class="docutils literal notranslate"><span class="pre">Funcionario.DoesNotExist</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.MultipleObjectsReturned"><code class="docutils literal notranslate"><span class="pre">Funcionario.MultipleObjectsReturned</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.check_password"><code class="docutils literal notranslate"><span class="pre">Funcionario.check_password()</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.email"><code class="docutils literal notranslate"><span class="pre">Funcionario.email</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.equipamentofuncionario_set"><code class="docutils literal notranslate"><span class="pre">Funcionario.equipamentofuncionario_set</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.equipamentos"><code class="docutils literal notranslate"><span class="pre">Funcionario.equipamentos</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.id"><code class="docutils literal notranslate"><span class="pre">Funcionario.id</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.nome"><code class="docutils literal notranslate"><span class="pre">Funcionario.nome</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.objects"><code class="docutils literal notranslate"><span class="pre">Funcionario.objects</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.senha_hash"><code class="docutils literal notranslate"><span class="pre">Funcionario.senha_hash</span></code></a></li>
+<li><a class="reference internal" href="#app_esd.models.Funcionario.set_password"><code class="docutils literal notranslate"><span class="pre">Funcionario.set_password()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Menu de navegação móvel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Gerenciador ESD</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Navegação da página">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Bem-vindo à documentação do Gerenciador ESD!</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/index.rst.txt" rel="nofollow"> Ver código-fonte da página</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bem-vindo-a-documentacao-do-gerenciador-esd">
+<h1>Bem-vindo à documentação do Gerenciador ESD!<a class="headerlink" href="#bem-vindo-a-documentacao-do-gerenciador-esd" title="Link para este cabeçalho"></a></h1>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+<section id="modulos-da-aplicacao">
+<h1>Módulos da Aplicação<a class="headerlink" href="#modulos-da-aplicacao" title="Link para este cabeçalho"></a></h1>
+<p>Esta seção detalha os principais módulos do projeto.</p>
+<dl class="py function" id="module-app_esd.views">
+<dt class="sig sig-object py" id="app_esd.views.criar_equipamento">
+<span class="sig-prename descclassname"><span class="pre">app_esd.views.</span></span><span class="sig-name descname"><span class="pre">criar_equipamento</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/views.html#criar_equipamento"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.views.criar_equipamento" title="Link para esta definição"></a></dt>
+<dd><p>Cria um novo equipamento a partir de um formulário (POST) ou exibe o formulário de criação (GET).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="app_esd.views.criar_funcionario">
+<span class="sig-prename descclassname"><span class="pre">app_esd.views.</span></span><span class="sig-name descname"><span class="pre">criar_funcionario</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/views.html#criar_funcionario"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.views.criar_funcionario" title="Link para esta definição"></a></dt>
+<dd><p>Cria um novo funcionário a partir de dados de formulário (POST) ou exibe o formulário de criação (GET).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="app_esd.views.deletar_equipamento">
+<span class="sig-prename descclassname"><span class="pre">app_esd.views.</span></span><span class="sig-name descname"><span class="pre">deletar_equipamento</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">equipamento_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/views.html#deletar_equipamento"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.views.deletar_equipamento" title="Link para esta definição"></a></dt>
+<dd><p>Deleta um equipamento específico com base no seu ID.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="app_esd.views.deletar_funcionario">
+<span class="sig-prename descclassname"><span class="pre">app_esd.views.</span></span><span class="sig-name descname"><span class="pre">deletar_funcionario</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">funcionario_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/views.html#deletar_funcionario"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.views.deletar_funcionario" title="Link para esta definição"></a></dt>
+<dd><p>Deleta um funcionário específico com base no seu ID.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="app_esd.views.editar_equipamento">
+<span class="sig-prename descclassname"><span class="pre">app_esd.views.</span></span><span class="sig-name descname"><span class="pre">editar_equipamento</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">equipamento_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/views.html#editar_equipamento"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.views.editar_equipamento" title="Link para esta definição"></a></dt>
+<dd><p>Edita um equipamento existente (POST) ou exibe o formulário preenchido com seus dados (GET).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="app_esd.views.home">
+<span class="sig-prename descclassname"><span class="pre">app_esd.views.</span></span><span class="sig-name descname"><span class="pre">home</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/views.html#home"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.views.home" title="Link para esta definição"></a></dt>
+<dd><p>Renderiza a página inicial de boas-vindas do sistema.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>request</strong> – O objeto HttpRequest.</p>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>A página de boas-vindas renderizada.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>HttpResponse</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="app_esd.views.listar_equipamentos">
+<span class="sig-prename descclassname"><span class="pre">app_esd.views.</span></span><span class="sig-name descname"><span class="pre">listar_equipamentos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/views.html#listar_equipamentos"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.views.listar_equipamentos" title="Link para esta definição"></a></dt>
+<dd><p>Lista todos os equipamentos, atualizando seu status de validade antes de exibir.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="app_esd.views.listar_funcionarios">
+<span class="sig-prename descclassname"><span class="pre">app_esd.views.</span></span><span class="sig-name descname"><span class="pre">listar_funcionarios</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/views.html#listar_funcionarios"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.views.listar_funcionarios" title="Link para esta definição"></a></dt>
+<dd><p>Lista todos os funcionários cadastrados no sistema.</p>
+</dd></dl>
+
+<dl class="py class" id="module-app_esd.models">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">app_esd.models.</span></span><span class="sig-name descname"><span class="pre">Equipamento</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/models.html#Equipamento"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.models.Equipamento" title="Link para esta definição"></a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code></p>
+<p>Representa um equipamento que precisa ser gerenciado.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.DoesNotExist">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#app_esd.models.Equipamento.DoesNotExist" title="Link para esta definição"></a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectDoesNotExist</span></code></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.MultipleObjectsReturned">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#app_esd.models.Equipamento.MultipleObjectsReturned" title="Link para esta definição"></a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleObjectsReturned</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.STATUS_CHOICES">
+<span class="sig-name descname"><span class="pre">STATUS_CHOICES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[('Válido',</span> <span class="pre">'Válido'),</span> <span class="pre">('Expirado',</span> <span class="pre">'Expirado'),</span> <span class="pre">('Pendente',</span> <span class="pre">'Pendente')]</span></em><a class="headerlink" href="#app_esd.models.Equipamento.STATUS_CHOICES" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.data_registro">
+<span class="sig-name descname"><span class="pre">data_registro</span></span><a class="headerlink" href="#app_esd.models.Equipamento.data_registro" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.data_validade">
+<span class="sig-name descname"><span class="pre">data_validade</span></span><a class="headerlink" href="#app_esd.models.Equipamento.data_validade" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.equipamentofuncionario_set">
+<span class="sig-name descname"><span class="pre">equipamentofuncionario_set</span></span><a class="headerlink" href="#app_esd.models.Equipamento.equipamentofuncionario_set" title="Link para esta definição"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">&#39;children&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.funcionarios">
+<span class="sig-name descname"><span class="pre">funcionarios</span></span><a class="headerlink" href="#app_esd.models.Equipamento.funcionarios" title="Link para esta definição"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">&#39;pizzas&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.get_next_by_data_registro">
+<span class="sig-name descname"><span class="pre">get_next_by_data_registro</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field=&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">data_registro&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next=True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#app_esd.models.Equipamento.get_next_by_data_registro" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.get_next_by_data_validade">
+<span class="sig-name descname"><span class="pre">get_next_by_data_validade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field=&lt;django.db.models.fields.DateField:</span> <span class="pre">data_validade&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next=True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#app_esd.models.Equipamento.get_next_by_data_validade" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.get_previous_by_data_registro">
+<span class="sig-name descname"><span class="pre">get_previous_by_data_registro</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field=&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">data_registro&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next=False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#app_esd.models.Equipamento.get_previous_by_data_registro" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.get_previous_by_data_validade">
+<span class="sig-name descname"><span class="pre">get_previous_by_data_validade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field=&lt;django.db.models.fields.DateField:</span> <span class="pre">data_validade&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next=False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#app_esd.models.Equipamento.get_previous_by_data_validade" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.get_status_validade_display">
+<span class="sig-name descname"><span class="pre">get_status_validade_display</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field=&lt;django.db.models.fields.CharField:</span> <span class="pre">status_validade&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#app_esd.models.Equipamento.get_status_validade_display" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#app_esd.models.Equipamento.id" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.nome_equipamento">
+<span class="sig-name descname"><span class="pre">nome_equipamento</span></span><a class="headerlink" href="#app_esd.models.Equipamento.nome_equipamento" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.numero_serie">
+<span class="sig-name descname"><span class="pre">numero_serie</span></span><a class="headerlink" href="#app_esd.models.Equipamento.numero_serie" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;django.db.models.manager.Manager</span> <span class="pre">object&gt;</span></em><a class="headerlink" href="#app_esd.models.Equipamento.objects" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.status_validade">
+<span class="sig-name descname"><span class="pre">status_validade</span></span><a class="headerlink" href="#app_esd.models.Equipamento.status_validade" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app_esd.models.Equipamento.update_status">
+<span class="sig-name descname"><span class="pre">update_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/models.html#Equipamento.update_status"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.models.Equipamento.update_status" title="Link para esta definição"></a></dt>
+<dd><p>Atualiza o status do equipamento com base na data de validade.</p>
+<p>Compara a <cite>data_validade</cite> com a data atual para definir o status como ‘Válido’ ou ‘Expirado’.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">app_esd.models.</span></span><span class="sig-name descname"><span class="pre">EquipamentoFuncionario</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/models.html#EquipamentoFuncionario"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario" title="Link para esta definição"></a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code></p>
+<p>Modelo de junção (through model) para a relação Many-to-Many
+entre Funcionario e Equipamento.</p>
+<p>Armazena metadados sobre a associação, como a data em que foi criada.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.DoesNotExist">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.DoesNotExist" title="Link para esta definição"></a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectDoesNotExist</span></code></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.MultipleObjectsReturned">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.MultipleObjectsReturned" title="Link para esta definição"></a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleObjectsReturned</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.data_associacao">
+<span class="sig-name descname"><span class="pre">data_associacao</span></span><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.data_associacao" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.equipamento">
+<span class="sig-name descname"><span class="pre">equipamento</span></span><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.equipamento" title="Link para esta definição"></a></dt>
+<dd><p>Accessor to the related object on the forward side of a many-to-one or
+one-to-one (via ForwardOneToOneDescriptor subclass) relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">&#39;children&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Child.parent</span></code> is a <code class="docutils literal notranslate"><span class="pre">ForwardManyToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.equipamento_id">
+<span class="sig-name descname"><span class="pre">equipamento_id</span></span><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.equipamento_id" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.funcionario">
+<span class="sig-name descname"><span class="pre">funcionario</span></span><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.funcionario" title="Link para esta definição"></a></dt>
+<dd><p>Accessor to the related object on the forward side of a many-to-one or
+one-to-one (via ForwardOneToOneDescriptor subclass) relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">&#39;children&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Child.parent</span></code> is a <code class="docutils literal notranslate"><span class="pre">ForwardManyToOneDescriptor</span></code> instance.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.funcionario_id">
+<span class="sig-name descname"><span class="pre">funcionario_id</span></span><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.funcionario_id" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.get_next_by_data_associacao">
+<span class="sig-name descname"><span class="pre">get_next_by_data_associacao</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field=&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">data_associacao&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next=True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.get_next_by_data_associacao" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.get_previous_by_data_associacao">
+<span class="sig-name descname"><span class="pre">get_previous_by_data_associacao</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field=&lt;django.db.models.fields.DateTimeField:</span> <span class="pre">data_associacao&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_next=False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.get_previous_by_data_associacao" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.id" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.EquipamentoFuncionario.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;django.db.models.manager.Manager</span> <span class="pre">object&gt;</span></em><a class="headerlink" href="#app_esd.models.EquipamentoFuncionario.objects" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">app_esd.models.</span></span><span class="sig-name descname"><span class="pre">Funcionario</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/models.html#Funcionario"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.models.Funcionario" title="Link para esta definição"></a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">Model</span></code></p>
+<p>Representa um funcionário da empresa.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.DoesNotExist">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DoesNotExist</span></span><a class="headerlink" href="#app_esd.models.Funcionario.DoesNotExist" title="Link para esta definição"></a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">ObjectDoesNotExist</span></code></p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.MultipleObjectsReturned">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MultipleObjectsReturned</span></span><a class="headerlink" href="#app_esd.models.Funcionario.MultipleObjectsReturned" title="Link para esta definição"></a></dt>
+<dd><p>Base: <code class="xref py py-class docutils literal notranslate"><span class="pre">MultipleObjectsReturned</span></code></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.check_password">
+<span class="sig-name descname"><span class="pre">check_password</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_password</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/models.html#Funcionario.check_password"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.models.Funcionario.check_password" title="Link para esta definição"></a></dt>
+<dd><p>Verifica se a senha fornecida corresponde ao hash armazenado.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>raw_password</strong> (<em>str</em>) – A senha em texto plano para verificação.</p>
+</dd>
+<dt class="field-even">Retorna<span class="colon">:</span></dt>
+<dd class="field-even"><p>True se a senha for válida, False caso contrário.</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.email">
+<span class="sig-name descname"><span class="pre">email</span></span><a class="headerlink" href="#app_esd.models.Funcionario.email" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.equipamentofuncionario_set">
+<span class="sig-name descname"><span class="pre">equipamentofuncionario_set</span></span><a class="headerlink" href="#app_esd.models.Funcionario.equipamentofuncionario_set" title="Link para esta definição"></a></dt>
+<dd><p>Accessor to the related objects manager on the reverse side of a
+many-to-one relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">parent</span> <span class="o">=</span> <span class="n">ForeignKey</span><span class="p">(</span><span class="n">Parent</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">&#39;children&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Parent.children</span></code> is a <code class="docutils literal notranslate"><span class="pre">ReverseManyToOneDescriptor</span></code> instance.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.equipamentos">
+<span class="sig-name descname"><span class="pre">equipamentos</span></span><a class="headerlink" href="#app_esd.models.Funcionario.equipamentos" title="Link para esta definição"></a></dt>
+<dd><p>Accessor to the related objects manager on the forward and reverse sides of
+a many-to-many relation.</p>
+<p>In the example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Pizza</span><span class="p">(</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">toppings</span> <span class="o">=</span> <span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Topping</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">&#39;pizzas&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Pizza.toppings</span></code> and <code class="docutils literal notranslate"><span class="pre">Topping.pizzas</span></code> are <code class="docutils literal notranslate"><span class="pre">ManyToManyDescriptor</span></code>
+instances.</p>
+<p>Most of the implementation is delegated to a dynamically defined manager
+class built by <code class="docutils literal notranslate"><span class="pre">create_forward_many_to_many_manager()</span></code> defined below.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#app_esd.models.Funcionario.id" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.nome">
+<span class="sig-name descname"><span class="pre">nome</span></span><a class="headerlink" href="#app_esd.models.Funcionario.nome" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.objects">
+<span class="sig-name descname"><span class="pre">objects</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;django.db.models.manager.Manager</span> <span class="pre">object&gt;</span></em><a class="headerlink" href="#app_esd.models.Funcionario.objects" title="Link para esta definição"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.senha_hash">
+<span class="sig-name descname"><span class="pre">senha_hash</span></span><a class="headerlink" href="#app_esd.models.Funcionario.senha_hash" title="Link para esta definição"></a></dt>
+<dd><p>A wrapper for a deferred-loading field. When the value is read from this
+object the first time, the query is executed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="app_esd.models.Funcionario.set_password">
+<span class="sig-name descname"><span class="pre">set_password</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_password</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/app_esd/models.html#Funcionario.set_password"><span class="viewcode-link"><span class="pre">[código-fonte]</span></span></a><a class="headerlink" href="#app_esd.models.Funcionario.set_password" title="Link para esta definição"></a></dt>
+<dd><p>Define e hasheia a senha do funcionário.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>raw_password</strong> (<em>str</em>) – A senha em texto plano.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<span class="target" id="module-app_esd.tasks"></span></section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Direitos autorais 2024, Seu Nome.</p>
+  </div>
+
+  Compilado com <a href="https://www.sphinx-doc.org/">Sphinx</a> usando um
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a>
+    fornecido por <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

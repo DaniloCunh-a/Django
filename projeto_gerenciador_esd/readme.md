@@ -12,12 +12,14 @@ A arquitetura utiliza **Celery** para o processamento de tarefas em segundo plan
 - Atualização automática do status de validade dos equipamentos.
 - **Webhooks Assíncronos**: Envia uma notificação para uma URL externa sempre que um equipamento é criado ou atualizado, sem bloquear a resposta ao usuário.
 - **Monitoramento de Tarefas**: Interface web com o Flower para visualizar o status das tarefas em segundo plano.
+- **Documentação Automatizada**: Geração de documentação do código-fonte com Sphinx.
 
 ## Pré-requisitos
 
 Antes de começar, garanta que você tenha os seguintes softwares instalados em sua máquina:
 - Python 3.8+
 - Pip (gerenciador de pacotes do Python)
+- Make (para usar os atalhos do `Makefile`)
 - Redis Server
 
 ```bash
@@ -37,12 +39,21 @@ sudo apt-get install redis-server
 2.  **Crie e ative um ambiente virtual (recomendado):**
     ```bash
     python3 -m venv venv
-    source venv/bin/activate
     ```
 
+    - **No Windows (Git Bash):**
+      ```bash
+      source venv/Scripts/activate
+      ```
+    - **No Linux ou macOS:**
+      ```bash
+      source venv/bin/activate
+      ```
+
 3.  **Instale as dependências:**
+    O comando a seguir instalará todas as bibliotecas necessárias listadas no `requirements.txt`.
     ```bash
-    pip install django celery redis requests
+    make deps
     ```
 
 4.  **Configure a URL do Webhook:**
@@ -50,21 +61,22 @@ sudo apt-get install redis-server
 
 5.  **Aplique as migrações do banco de dados:**
     ```bash
-    python manage.py migrate
+    make migrate
     ```
+    *Se for a primeira vez ou se você alterou os models, pode ser necessário rodar `make migrations` antes.*
 
 6.  **Crie um superusuário para acessar o painel de administração:**
     ```bash
-    python manage.py createsuperuser
+    make superuser
     ```
 
 ## Executando a Aplicação
 
-Para rodar o projeto completo, você precisará de **3 terminais** abertos no diretório raiz do projeto.
+Para rodar o projeto completo, você precisará de **3 terminais** abertos no diretório raiz do projeto, com o ambiente virtual ativado.
 
 **Terminal 1: Iniciar o Servidor Django**
 ```bash
-python manage.py runserver
+make runserver
 ```
 A aplicação estará disponível em `http://127.0.0.1:8000/`.
 
@@ -108,4 +120,3 @@ sequenceDiagram
     CeleryWorker->>+ExternalService: Envia notificação (POST Request)
     ExternalService-->>-CeleryWorker: Confirma recebimento (HTTP 200)
 ```
-

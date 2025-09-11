@@ -1,28 +1,41 @@
-name: Pylint
+# Makefile para o projeto_gerenciador_esd
 
-on: [push, pull_request]
+# Variáveis
+PYTHON = python manage.py
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.10"] # Use a versão do Python do seu projeto
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+.PHONY: all runserver migrations migrate superuser test clean lint format deps fresh-db
 
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
-        with:
-          python-version: ${{ matrix.python-version }}
+all: runserver
 
-      - name: Install Dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt # Certifique-se de que este arquivo exista
-          pip install pylint pylint-django
-      - name: Analysing the code with Pylint
-        run: |
-          pylint projeto_gerenciador_esd/app_esd/
+runserver:
+	@echo "Iniciando o servidor de desenvolvimento..."
+	$(PYTHON) runserver
 
+migrations:
+	@echo "Criando migrações do banco de dados..."
+	$(PYTHON) makemigrations
+
+migrate:
+	@echo "Aplicando migrações do banco de dados..."
+	$(PYTHON) migrate
+
+superuser:
+	@echo "Criando um superusuário..."
+	$(PYTHON) createsuperuser
+
+test:
+	@echo "Executando os testes..."
+	pytest
+
+clean:
+	@echo "Limpando arquivos temporários..."
+	find . -type f -name "*.pyc" -delete
+	find . -type d -name "__pycache__" -exec rm -r {} +
+
+lint:
+	@echo "Verificando o código com pylint (certifique-se de ter um .pylintrc)..."
+	python -m pylint app_esd projeto_gerenciador_esd manage.py
+
+deps:
+	@echo "Instalando dependências do projeto..."
+	pip install -r requirements.txt

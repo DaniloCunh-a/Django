@@ -1,12 +1,12 @@
+import logging
 from celery import shared_task
 import requests
+from django.conf import settings
 from .models import Equipamento
 
 # URL de exemplo para onde o webhook será enviado.
 # Você pode gerar uma URL de teste em https://webhook.site/
 #WEBHOOK_URL = "https://webhook.site/f029887e-8b4c-4aa3-a796-5ee8aa511d69"
-from django.conf import settings
-import logging
 
 @shared_task
 def enviar_notificacao_webhook(equipamento_id):
@@ -33,4 +33,3 @@ def enviar_notificacao_webhook(equipamento_id):
         logging.error("Falha ao enviar webhook para equipamento %s: %s", equipamento_id, e)
         # Você pode agendar uma nova tentativa aqui, se desejar.
         raise
-

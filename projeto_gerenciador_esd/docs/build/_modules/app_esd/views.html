@@ -1,0 +1,237 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="pt-BR" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app_esd.views &mdash; Documentação Gerenciador ESD </title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8946c2f5"></script>
+      <script src="../../_static/doctools.js?v=9a2dae69"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/translations.js?v=daa5921a"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Índice" href="../../genindex.html" />
+    <link rel="search" title="Buscar" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Gerenciador ESD
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Pesquisar documentos" aria-label="Pesquisar documentos" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Menu de navegação">
+              <!-- Local TOC -->
+              <div class="local-toc"></div>
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Menu de navegação móvel" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Gerenciador ESD</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Navegação da página">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Código do módulo</a></li>
+      <li class="breadcrumb-item active">app_esd.views</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Código-fonte para app_esd.views</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">django.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span><span class="p">,</span> <span class="n">redirect</span><span class="p">,</span> <span class="n">get_object_or_404</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.contrib</span><span class="w"> </span><span class="kn">import</span> <span class="n">messages</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Funcionario</span><span class="p">,</span> <span class="n">Equipamento</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">enviar_notificacao_webhook</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.forms</span><span class="w"> </span><span class="kn">import</span> <span class="n">EquipamentoForm</span>
+
+
+<div class="viewcode-block" id="home">
+<a class="viewcode-back" href="../../index.html#app_esd.views.home">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">home</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Renderiza a página inicial de boas-vindas do sistema.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        request: O objeto HttpRequest.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        HttpResponse: A página de boas-vindas renderizada.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;home_page.html&#39;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="criar_funcionario">
+<a class="viewcode-back" href="../../index.html#app_esd.views.criar_funcionario">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">criar_funcionario</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Cria um novo funcionário a partir de dados de formulário (POST) ou exibe o formulário de criação (GET).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;POST&#39;</span><span class="p">:</span>
+        <span class="c1"># Get data from form</span>
+        <span class="n">nome</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;nome&#39;</span><span class="p">)</span>
+        <span class="n">email</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;email&#39;</span><span class="p">)</span>
+        <span class="n">senha</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;senha&#39;</span><span class="p">)</span>
+
+        <span class="c1"># Create a new Funcionario instance</span>
+        <span class="n">novo_funcionario</span> <span class="o">=</span> <span class="n">Funcionario</span><span class="p">(</span><span class="n">nome</span><span class="o">=</span><span class="n">nome</span><span class="p">,</span> <span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">)</span>
+        <span class="n">novo_funcionario</span><span class="o">.</span><span class="n">set_password</span><span class="p">(</span><span class="n">senha</span><span class="p">)</span> <span class="c1"># Hash the password</span>
+        <span class="n">novo_funcionario</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+
+        <span class="c1"># Redirect to a new page, e.g., a list of users</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">&#39;listagem_funcionarios&#39;</span><span class="p">)</span>
+
+    <span class="c1"># Se for uma requisição GET, mostra o formulário de criação.</span>
+    <span class="c1"># O template &#39;funcionarios/home.html&#39; contém o formulário.</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;funcionarios/home.html&#39;</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="listar_funcionarios">
+<a class="viewcode-back" href="../../index.html#app_esd.views.listar_funcionarios">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">listar_funcionarios</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Lista todos os funcionários cadastrados no sistema.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">funcionarios</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;funcionarios&#39;</span><span class="p">:</span> <span class="n">Funcionario</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()}</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;funcionarios/listagem.html&#39;</span><span class="p">,</span> <span class="n">funcionarios</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="deletar_funcionario">
+<a class="viewcode-back" href="../../index.html#app_esd.views.deletar_funcionario">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">deletar_funcionario</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">funcionario_id</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Deleta um funcionário específico com base no seu ID.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">funcionario</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">Funcionario</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="n">funcionario_id</span><span class="p">)</span>
+    <span class="n">funcionario</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">&#39;listagem_funcionarios&#39;</span><span class="p">)</span></div>
+
+
+<span class="c1"># --- Equipamento CRUD Views ---</span>
+
+<div class="viewcode-block" id="listar_equipamentos">
+<a class="viewcode-back" href="../../index.html#app_esd.views.listar_equipamentos">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">listar_equipamentos</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Lista todos os equipamentos, atualizando seu status de validade antes de exibir.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">equipamentos</span> <span class="o">=</span> <span class="n">Equipamento</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="c1"># ATENÇÃO: Chamar update_status() aqui é uma má prática.</span>
+    <span class="c1"># Uma requisição GET não deve alterar dados no banco.</span>
+    <span class="c1"># Isso causa N+1 escritas no banco a cada listagem.</span>
+    <span class="c1"># A atualização de status deve ser feita por uma tarefa agendada (Celery Beat/Cron).</span>
+    <span class="k">for</span> <span class="n">eq</span> <span class="ow">in</span> <span class="n">equipamentos</span><span class="p">:</span>
+        <span class="n">eq</span><span class="o">.</span><span class="n">update_status</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;equipamentos/listar_equipamentos.html&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;equipamentos&#39;</span><span class="p">:</span> <span class="n">equipamentos</span><span class="p">})</span></div>
+
+
+<div class="viewcode-block" id="criar_equipamento">
+<a class="viewcode-back" href="../../index.html#app_esd.views.criar_equipamento">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">criar_equipamento</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Cria um novo equipamento a partir de um formulário (POST) ou exibe o formulário de criação (GET).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;POST&#39;</span><span class="p">:</span>
+        <span class="n">form</span> <span class="o">=</span> <span class="n">EquipamentoForm</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">():</span>
+            <span class="n">equipamento</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+            <span class="n">equipamento</span><span class="o">.</span><span class="n">update_status</span><span class="p">()</span> <span class="c1"># Define o status inicial</span>
+            <span class="n">enviar_notificacao_webhook</span><span class="o">.</span><span class="n">delay</span><span class="p">(</span><span class="n">equipamento</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+            <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;Equipamento cadastrado com sucesso!&#39;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">&#39;listar_equipamentos&#39;</span><span class="p">)</span>
+        <span class="c1"># Se o formulário for inválido, ele será re-renderizado com os erros.</span>
+        <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;Corrija os erros abaixo.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">form</span> <span class="o">=</span> <span class="n">EquipamentoForm</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;equipamentos/form_equipamento.html&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;form&#39;</span><span class="p">:</span> <span class="n">form</span><span class="p">})</span></div>
+
+
+<div class="viewcode-block" id="editar_equipamento">
+<a class="viewcode-back" href="../../index.html#app_esd.views.editar_equipamento">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">editar_equipamento</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">equipamento_id</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Edita um equipamento existente (POST) ou exibe o formulário preenchido com seus dados (GET).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">equipamento</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">Equipamento</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="n">equipamento_id</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;POST&#39;</span><span class="p">:</span>
+        <span class="n">form</span> <span class="o">=</span> <span class="n">EquipamentoForm</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">POST</span><span class="p">,</span> <span class="n">instance</span><span class="o">=</span><span class="n">equipamento</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">is_valid</span><span class="p">():</span>
+            <span class="n">equipamento</span> <span class="o">=</span> <span class="n">form</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
+            <span class="n">equipamento</span><span class="o">.</span><span class="n">update_status</span><span class="p">()</span> <span class="c1"># Reavalia o status</span>
+            <span class="n">enviar_notificacao_webhook</span><span class="o">.</span><span class="n">delay</span><span class="p">(</span><span class="n">equipamento</span><span class="o">.</span><span class="n">id</span><span class="p">)</span>
+            <span class="n">messages</span><span class="o">.</span><span class="n">success</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;Equipamento atualizado com sucesso!&#39;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">&#39;listar_equipamentos&#39;</span><span class="p">)</span>
+        <span class="n">messages</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;Corrija os erros abaixo.&#39;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">form</span> <span class="o">=</span> <span class="n">EquipamentoForm</span><span class="p">(</span><span class="n">instance</span><span class="o">=</span><span class="n">equipamento</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">render</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="s1">&#39;equipamentos/form_equipamento.html&#39;</span><span class="p">,</span> <span class="p">{</span><span class="s1">&#39;form&#39;</span><span class="p">:</span> <span class="n">form</span><span class="p">,</span> <span class="s1">&#39;equipamento&#39;</span><span class="p">:</span> <span class="n">equipamento</span><span class="p">})</span></div>
+
+<div class="viewcode-block" id="deletar_equipamento">
+<a class="viewcode-back" href="../../index.html#app_esd.views.deletar_equipamento">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">deletar_equipamento</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">equipamento_id</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Deleta um equipamento específico com base no seu ID.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">equipamento</span> <span class="o">=</span> <span class="n">get_object_or_404</span><span class="p">(</span><span class="n">Equipamento</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="n">equipamento_id</span><span class="p">)</span>
+    <span class="n">equipamento</span><span class="o">.</span><span class="n">delete</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s1">&#39;listar_equipamentos&#39;</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Direitos autorais 2024, Seu Nome.</p>
+  </div>
+
+  Compilado com <a href="https://www.sphinx-doc.org/">Sphinx</a> usando um
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">tema</a>
+    fornecido por <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

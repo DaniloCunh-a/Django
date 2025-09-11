@@ -8,4 +8,3 @@ class EquipamentoForm(forms.ModelForm):
         widgets = {
             'data_validade': forms.DateInput(attrs={'type': 'date'}),
         }
-
